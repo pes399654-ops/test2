@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지산종합사회복지관용 계산기</title>
+<style>
+body{font-family:Arial,sans-serif;background:#2d2d2d;display:flex;justify-content:center;padding:30px}
+.calc{background:#444;padding:20px;border-radius:16px;width:360px}
+h2{color:#fff;text-align:center;margin:0 0 15px}
+#d{background:#111;color:#7CFF7C;padding:18px;font-size:34px;text-align:right;border-radius:8px;overflow:hidden}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+button{height:58px;font-size:22px;border:0;border-radius:8px}
+</style>
+</head>
+<body><div class="calc">
+<h2>지산종합사회복지관용</h2>
+<div id="d">0</div>
+<div class="g">
+<button onclick="clr()">C</button><button onclick="bk()">←</button><button onclick="op('/')">÷</button><button onclick="op('*')">×</button>
+<button onclick="num('7')">7</button><button onclick="num('8')">8</button><button onclick="num('9')">9</button><button onclick="op('-')">-</button>
+<button onclick="num('4')">4</button><button onclick="num('5')">5</button><button onclick="num('6')">6</button><button onclick="op('+')">+</button>
+<button onclick="num('1')">1</button><button onclick="num('2')">2</button><button onclick="num('3')">3</button><button onclick="eq()">=</button>
+<button onclick="pm()">±</button><button onclick="num('0')">0</button><button onclick="dot()">.</button><button onclick="pct()">%</button>
+</div></div>
+<script>
+let cur="0",pre=null,o=null;const MAX=15;
+function fmt(v){if(v=="Error")return v;let n="";if(v[0]=="-"){n="-";v=v.slice(1)}let p=v.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return n+p.join(".")}
+function upd(){d.textContent=fmt(cur)}
+function digits(){return cur.replace(/[-.]/g,"").length}
+function num(x){if(cur=="Error")cur="0";if(digits()>=MAX)return;cur=cur=="0"?x:cur+x;upd()}
+function dot(){if(!cur.includes(".")){cur+=".";upd()}}
+function op(x){if(pre!==null)eq();pre=parseFloat(cur);o=x;cur="0";upd()}
+function eq(){if(pre===null||!o)return;let b=parseFloat(cur),r;
+switch(o){case '+':r=pre+b;break;case '-':r=pre-b;break;case '*':r=pre*b;break;case '/':r=b==0?"Error":pre/b;}
+cur=r=="Error"?"Error":parseFloat(Number(r).toPrecision(15)).toString();pre=null;o=null;upd()}
+function clr(){cur="0";pre=null;o=null;upd()}
+function bk(){if(cur=="Error"){clr();return;}cur=cur.length>1?cur.slice(0,-1):"0";if(cur=="-"||cur=="")cur="0";upd()}
+function pm(){if(cur!="0"&&cur!="Error"){cur=cur[0]=="-"?cur.slice(1):"-"+cur;upd()}}
+function pct(){cur=(parseFloat(cur)/100).toString();upd()}
+upd();
+</script></body></html>
